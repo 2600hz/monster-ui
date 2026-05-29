@@ -674,7 +674,99 @@ define(function(require) {
 	 */
 	function listAppStoreMetadata(scope) {
 		return listAppsMetadata(
-			_.get(monster.apps, 'auth.appsStore', []),
+			[
+				..._.get(monster.apps, 'auth.appsStore', []),
+				{
+					uuid: '97b6c219-a974-4604-bbe6-5fcffb8506f3',
+					id: '97b6c219-a974-4604-bbe6-5fcffb8506f3',
+					name: 'trunking-io',
+					icon: 'desktop-comms-integration.png',
+					author: '2600Hz',
+					version: '3.0.0',
+					license: '-',
+					price: 0,
+					screenshots: [],
+					tags: [],
+					phase: 'beta',
+					type: 'monster_ui',
+					allowed_users: 'all',
+					masqueradable: true,
+					api_url: 'https://portal.kazoo-dev-1.2600hz.ooma.com:8443/v2/',
+					urls: {
+						documentation: '{documentation_url}',
+						howto: '{howto_video_url}'
+					},
+					i18n: {
+						'en-US': {
+							label: 'Trunking.io',
+							description:
+								'Trunking Carrier Services for 2600HZ',
+							extended_description: '-',
+							features: ['-', '-', '-']
+						}
+					}
+				},
+				{
+					uuid: '97b6c219-a974-4604-bbe6-5fcffb8506f4',
+					id: '97b6c219-a974-4604-bbe6-5fcffb8506f4',
+					name: 'desktop-comms-integration',
+					icon: 'desktop-comms-integration.png',
+					author: '2600Hz',
+					version: '3.0.0',
+					license: '-',
+					price: 0,
+					screenshots: [],
+					tags: [],
+					phase: 'alpha',
+					type: 'monster_ui',
+					allowed_users: 'all',
+					masqueradable: true,
+					api_url: 'https://portal.kazoo-dev-1.2600hz.ooma.com:8443/v2/',
+					urls: {
+						documentation: '{documentation_url}',
+						howto: '{howto_video_url}'
+					},
+					i18n: {
+						'en-US': {
+							label: 'Desktop Comms Integration',
+							description:
+								'Trunking Carrier Services for 2600HZ',
+							extended_description: '-',
+							features: ['-', '-', '-']
+						}
+					}
+				},
+				{
+					uuid: '97b6c219-a974-4604-bbe6-5fcffb8506f9',
+					id: '97b6c219-a974-4604-bbe6-5fcffb8506f9',
+					name: 'tio-carriers',
+					icon: 'desktop-comms-integration.png',
+					author: '2600Hz',
+					version: '3.0.0',
+					license: '-',
+					price: 0,
+					screenshots: [],
+					tags: [],
+					phase: 'alpha',
+					type: 'monster_ui',
+					allowed_users: 'all',
+					masqueradable: true,
+					api_url: 'https://portal.kazoo-dev-1.2600hz.ooma.com:8443/v2/',
+					urls: {
+						documentation: '{documentation_url}',
+						howto: '{howto_video_url}'
+					},
+					i18n: {
+						'en-US': {
+							label: 'TIO Carriers',
+							description:
+								'Trunking Carrier Services for 2600HZ',
+							extended_description: '-',
+							features: ['-', '-', '-']
+						}
+					}
+				}
+			],
 			scope
 		);
 	}

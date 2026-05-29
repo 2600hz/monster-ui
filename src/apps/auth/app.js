@@ -483,7 +483,7 @@ define(function(require) {
 						}
 
 						monster.pub('core.initializeShortcuts', monster.util.listAppStoreMetadata('user'));
-						monster.pub('core.socket.start');
+						// monster.pub('core.socket.start');
 						monster.pub('webphone.start');
 
 						monster.pub('core.loadApps', {
