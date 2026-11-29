@@ -83,6 +83,15 @@
 				'update': { verb: 'POST', url: 'accounts/{accountId}/blacklists/{blacklistId}' },
 				'delete': { verb: 'DELETE', url: 'accounts/{accountId}/blacklists/{blacklistId}' }
 			},
+			entitlements: {
+				'get': { verb: 'GET', url: 'accounts/{accountId}/entitlements' },
+				'enrollAccount': { verb: 'POST', url: 'accounts/{accountId}/entitlements/enrollment' },
+				'getUser': { verb: 'GET', url: 'accounts/{accountId}/users/{userId}/entitlements' },
+				'enrollUser': { verb: 'POST', url: 'accounts/{accountId}/users/{userId}/entitlements/enrollment' }
+			},
+			serviceBundles: {
+				'list': { verb: 'GET', url: 'service_bundles' }
+			},
 			callflow: {
 				'get': { verb: 'GET', url: 'accounts/{accountId}/callflows/{callflowId}' },
 				'create': { verb: 'PUT', url: 'accounts/{accountId}/callflows' },
@@ -306,7 +315,9 @@
 				'delete': { verb: 'DELETE', url: 'accounts/{accountId}/multi_factor/{mfaId}' },
 				'list': { verb: 'GET', url: 'accounts/{accountId}/multi_factor' },
 				'listAttempts': { verb: 'GET', url: 'accounts/{accountId}/multi_factor/attempts' },
-				'getAttempt': { verb: 'GET', url: 'accounts/{accountId}/multi_factor/attempts/{attemptId}' }
+				'getAttempt': { verb: 'GET', url: 'accounts/{accountId}/multi_factor/attempts/{attemptId}' },
+				'qrcode': { verb: 'PUT', url: 'multi_factor/qrcode' },
+				'resetQrcode': { verb: 'PUT', url: 'multi_factor/reset_qrcode' }
 			},
 			numbers: {
 				'get': { verb: 'GET', url: 'accounts/{accountId}/phone_numbers/{phoneNumber}' },
@@ -330,11 +341,11 @@
 				'getCarrierInfo': { verb: 'GET', url: 'accounts/{accountId}/phone_numbers/carriers_info' },
 				'patch': { verb: 'PATCH', url: 'accounts/{accountId}/phone_numbers/{phoneNumber}' }
 			},
-			oomasmsboxes: {
-				'create': { verb: 'PUT', url: 'accounts/{accountId}/oomasmsboxes' },
-				'list': { verb: 'GET', url: 'accounts/{accountId}/oomasmsboxes' },
-				'update': { verb: 'POST', url: 'accounts/{accountId}/oomasmsboxes/{boxId}' },
-				'delete': { verb: 'DELETE', url: 'accounts/{accountId}/oomasmsboxes/{boxId}' }
+			telexsmsboxes: {
+				'create': { verb: 'PUT', url: 'accounts/{accountId}/telexsmsboxes' },
+				'list': { verb: 'GET', url: 'accounts/{accountId}/telexsmsboxes' },
+				'update': { verb: 'POST', url: 'accounts/{accountId}/telexsmsboxes/{boxId}' },
+				'delete': { verb: 'DELETE', url: 'accounts/{accountId}/telexsmsboxes/{boxId}' }
 			},
 			parkedCalls: {
 				'list': { verb: 'GET', url: 'accounts/{accountId}/parked_calls' }

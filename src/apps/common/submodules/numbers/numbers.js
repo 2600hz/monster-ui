@@ -155,6 +155,7 @@ define(function(require) {
 					hideBuyNumbers: monster.config.whitelabel.hasOwnProperty('hideBuyNumbers')
 						? monster.config.whitelabel.hideBuyNumbers
 						: false,
+					disableBuyNumbers: _.get(monster, 'apps.auth.currentUser.bundle_type') === 'courtesy',
 					hidePort: monster.config.whitelabel.hasOwnProperty('hide_port') ? monster.config.whitelabel.hide_port : false,
 					viewType: data.viewType,
 					canAddExternalCids: monster.util.getCapability('caller_id.external_numbers').isEnabled,
@@ -396,6 +397,11 @@ define(function(require) {
 				showLinks();
 			});
 
+			parent.on('click', '.buy-dropdown.disabled', function(e) {
+				e.preventDefault();
+				e.stopPropagation();
+			});
+
 			parent.on('click', '.account-header .buy-numbers-link', function(e) {
 				var accountId = $(this).parents('.account-section').data('id');
 
@@ -577,7 +583,7 @@ define(function(require) {
 							if ($(this).parent().data('number') === requestData.numbers[number]) {
 								var tbody = $(this).parent().parent().parent(),
 									childCount = tbody[0].childElementCount,
-									numbersCount = dialogTemplate.find('h4').find('.monster-blue');
+									numbersCount = dialogTemplate.find('h4').find('.monster-primary-color');
 
 								requestData.numbers.splice(number, 1);
 								$(this).parent().parent().remove();
@@ -685,7 +691,7 @@ define(function(require) {
 						if ($(this).parent().data('number') === requestData.numbers[number]) {
 							var tbody = $(this).parent().parent().parent(),
 								childCount = tbody[0].childElementCount,
-								numbersCount = dialogTemplate.find('h4').find('.monster-blue:first-child');
+								numbersCount = dialogTemplate.find('h4').find('.monster-primary-color:first-child');
 
 							requestData.numbers.splice(number, 1);
 							$(this).parent().parent().remove();

@@ -53,8 +53,20 @@ define(function(require) {
 				rules: {
 					notification_contact_emails: {
 						listOf: 'email'
+					},
+					region: {
+						minlength: 2,
+						maxlength: 2
 					}
 				}
+			});
+
+			monster.ui.valid(popupHtml);
+
+			self.e911ApplyCountryUi(popupHtml, _.get(dataNumber, 'e911.country', 'US'));
+
+			popupHtml.find('select[name="country"]').on('change', function() {
+				self.e911ApplyCountryUi(popupHtml, $(this).val());
 			});
 
 			popupHtml.find('#postal_code').change(function() {
@@ -226,6 +238,21 @@ define(function(require) {
 			});
 		},
 
+		e911ApplyCountryUi: function(form, country) {
+			var self = this,
+				key = (country || 'US').toLowerCase(),
+				i18nCountries = _.get(self.i18n.active(), 'e911.countries', {}),
+				countryLabels = i18nCountries[key] || i18nCountries.us;
+
+			if (!countryLabels) {
+				return;
+			}
+
+			form.find('label[for="postal_code"]').text(_.get(countryLabels, 'postalCode.label'));
+			form.find('#postal_code').attr('placeholder', _.get(countryLabels, 'postalCode.placeholder'));
+			form.find('label[for="region"]').text(_.get(countryLabels, 'region'));
+		},
+
 		e911Format: function(data) {
 			if (_.isUndefined(data)) {
 				return;
@@ -247,20 +274,8 @@ define(function(require) {
 		},
 
 		e911Normalize: function(data) {
-			var streetAddress = _.trim(_.get(data, 'street_address', '')),
-				splitAddress = streetAddress.split(/\s+/g),
-				houseNumber = _.head(splitAddress),
-				existingLegacyData = _.get(data, 'legacy_data', {}),
-				legacyData = _.isPlainObject(existingLegacyData) ? _.clone(existingLegacyData) : {};
-
 			data.caller_name = monster.apps.auth.currentAccount.name;
-			data.street_address = streetAddress;
-
-			if (/^\d/.test(houseNumber)) {
-				legacyData.house_number = houseNumber;
-			}
-
-			data.legacy_data = legacyData;
+			data.street_address = _.trim(_.get(data, 'street_address', ''));
 
 			return _.merge({}, data, {
 				notification_contact_emails: _
@@ -295,11 +310,25 @@ define(function(require) {
 				},
 				error: function(_data, status, globalHandler) {
 					if (_data.error === '400') {
-						if (data.message === 'multiple_choice') {
+						if (_data.message === 'multiple_choice') {
 							callbacks.multipleChoices && callbacks.multipleChoices(_data.data.multiple_choice.e911);
 						} else {
 							callbacks.invalidAddress && callbacks.invalidAddress();
 						}
+					} else if (_data.error === '500' && _data.message === 'address_timeout') {
+						monster.ui.confirm(
+							self.i18n.active().e911.retryDialog.message,
+							function() {
+								self.e911UpdateNumber(phoneNumber, accountId, data, callbacks);
+							},
+							null,
+							{
+								type: 'warning',
+								title: self.i18n.active().e911.retryDialog.title,
+								confirmButtonText: self.i18n.active().e911.retryDialog.retry,
+								confirmButtonClass: 'monster-button-primary'
+							}
+						);
 					} else {
 						globalHandler(_data, { generateError: true });
 					}
