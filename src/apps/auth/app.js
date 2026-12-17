@@ -1508,6 +1508,7 @@ define(function(require) {
 		 * @param {String}   args.loginData.accout_name  Account name
 		 * @param {Function} args.success  Login success callback
 		 * @param {Function} args.cancel  Cancel callback
+		 * @param {Boolean}  [args.isQrCodeDisplayed]  Whether or not the QR code was displayed to the user
 		 */
 		showOtpVerificationDialog: function(args) {
 			var self = this,
@@ -1521,7 +1522,7 @@ define(function(require) {
 					title: self.i18n.active().multiFactor.verification.title
 				}),
 				bindArgs = _.chain(args)
-					.pick(['loginData', 'success', 'cancel'])
+					.pick(['loginData', 'success', 'cancel', 'isQrCodeDisplayed'])
 					.assign({
 						$dialog: $dialog
 					})
@@ -1541,6 +1542,9 @@ define(function(require) {
 		 * @param {String}   args.loginData.accout_name  Account name
 		 * @param {Function} args.success  Login success callback
 		 * @param {Function} args.cancel  Cancel callback
+		 * @param {Boolean}  [args.isQrCodeDisplayed]  Whether or not the QR code was displayed to the user.
+		 *                                             The code is only pre-verified against the QR code
+		 *                                             endpoint in that case.
 		 */
 		bindOtpVerificationDialogEvents: function(args) {
 			var self = this,
@@ -1549,6 +1553,7 @@ define(function(require) {
 				validator = args.validator,
 				successCallback = args.success,
 				cancelCallback = args.cancel,
+				isQrCodeDisplayed = _.get(args, 'isQrCodeDisplayed', false),
 				$form = $dialog.find('form'),
 				validator = monster.ui.validate($form, {
 					rules: {
@@ -1602,6 +1607,12 @@ define(function(require) {
 
 				monster.waterfall([
 					function verifySetup(next) {
+						if (!isQrCodeDisplayed) {
+							// Not an enrollment, the code will be validated by the login request itself
+							next(null, true);
+							return;
+						}
+
 						self.verifyOtp({
 							loginData: loginData,
 							code: code,
@@ -1815,7 +1826,9 @@ define(function(require) {
 		bindOtpSetupDialogEvents: function(args) {
 			var self = this,
 				$dialog = args.$dialog,
-				showOtpVerificationDialogArgs = _.pick(args, ['loginData', 'success', 'cancel']);
+				showOtpVerificationDialogArgs = _.assign({
+					isQrCodeDisplayed: true
+				}, _.pick(args, ['loginData', 'success', 'cancel']));
 
 			$dialog.find('#btn_mfa_enter_code').on('click', function(e) {
 				e.preventDefault();
